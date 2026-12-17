@@ -831,7 +831,9 @@ res.send(array)
 app.get('/tradersTotalCredit', (req,res)=>{
 
   try{
-db.collection('traders').find().toArray().then(resp=>{
+db.collection('traders').find({contact: {
+  $nin: [703852178,755643774,73367078]
+}}).toArray().then(resp=>{
   
   let total=0
   resp.forEach(traderObj=>{
